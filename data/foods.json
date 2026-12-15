@@ -404,6 +404,18 @@
     "price": 55
   },
   {
+    "id": "chia_seeds",
+    "name": "Chia Seeds",
+    "calories": 486.0,
+    "protein": 16.5,
+    "carbs": 42.1,
+    "fat": 30.7,
+    "fiber": 34.4,
+    "calorie_to_protein_ratio": 29.45,
+    "default_weight": 28,
+    "price": 65
+  },
+  {
     "id": "pasta",
     "name": "Pasta",
     "calories": 357.0,
