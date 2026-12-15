@@ -288,7 +288,7 @@ window.TableModule.TableRenderer = (function () {
         const { DataStore } = window.TableModule;
         const requirements = (DataStore && typeof DataStore.getMacroRequirements === 'function')
             ? DataStore.getMacroRequirements()
-            : { calories: 2000, protein: 130, carbs: 275, fat: 60 };
+            : { calories: 2000, protein: 130, carbs: 250, fat: 60, fiber: 35 };
 
         const currentKey = DataStore ? DataStore.getSelectedPlanKey() : '__current__';
         const planTitle = currentKey === '__current__' ? 'Current Active Plan' : currentKey;
@@ -303,7 +303,7 @@ window.TableModule.TableRenderer = (function () {
             badgeEl.title = `Evaluating ${planTitle} against targets`;
         }
 
-        const currentTotals = totals || { calories: 0, protein: 0, carbs: 0, fat: 0 };
+        const currentTotals = totals || { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0 };
 
         const metrics = [
             {
@@ -330,7 +330,7 @@ window.TableModule.TableRenderer = (function () {
                 icon: '🌾',
                 unit: 'g',
                 current: parseFloat((currentTotals.carbs || 0).toFixed(1)),
-                target: requirements.carbs || 275,
+                target: requirements.carbs || 250,
                 precision: 1
             },
             {
@@ -341,10 +341,20 @@ window.TableModule.TableRenderer = (function () {
                 current: parseFloat((currentTotals.fat || 0).toFixed(1)),
                 target: requirements.fat || 60,
                 precision: 1
+            },
+            {
+                key: 'fiber',
+                name: 'Fiber',
+                icon: '🥦',
+                unit: 'g',
+                current: parseFloat((currentTotals.fiber || 0).toFixed(1)),
+                target: requirements.fiber || 35,
+                precision: 1,
+                isMinimum: true
             }
         ];
 
-        let html = '';
+        const fragment = document.createDocumentFragment();
 
         metrics.forEach(m => {
             const pct = m.target > 0 ? (m.current / m.target) * 100 : 0;
@@ -358,7 +368,7 @@ window.TableModule.TableRenderer = (function () {
             } else if (pct < 90) {
                 fillClass = 'fill-average';
                 statusClass = 'status-average';
-            } else if (pct <= 110) {
+            } else if (m.isMinimum || pct <= 110) {
                 fillClass = 'fill-good';
                 statusClass = 'status-good';
             } else if (pct <= 120) {
@@ -373,27 +383,62 @@ window.TableModule.TableRenderer = (function () {
             const currentDisplay = m.precision === 0 ? m.current.toLocaleString() : m.current.toFixed(1);
             const targetDisplay = m.precision === 0 ? m.target.toLocaleString() : m.target.toString();
 
-            html += `
-            <div class="target-progress-row ${statusClass}">
-                <div class="target-progress-meta">
-                    <div class="target-progress-name">
-                        <span class="target-progress-icon">${m.icon}</span>
-                        <span class="target-progress-title">${m.name}</span>
-                    </div>
-                    <div class="target-progress-values">
-                        <span class="val-current">${currentDisplay}</span>
-                        <span class="val-sep">/</span>
-                        <span class="val-target">${targetDisplay} ${m.unit}</span>
-                    </div>
-                </div>
-                <div class="target-progress-track">
-                    <div class="target-progress-fill ${fillClass}" style="width: ${fillWidth}%;"></div>
-                </div>
-            </div>
-            `;
+            const row = document.createElement('div');
+            row.className = `target-progress-row ${statusClass}`;
+
+            const meta = document.createElement('div');
+            meta.className = 'target-progress-meta';
+
+            const nameWrap = document.createElement('div');
+            nameWrap.className = 'target-progress-name';
+
+            const iconEl = document.createElement('span');
+            iconEl.className = 'target-progress-icon';
+            iconEl.textContent = m.icon;
+
+            const titleEl = document.createElement('span');
+            titleEl.className = 'target-progress-title';
+            titleEl.textContent = m.name;
+
+            nameWrap.appendChild(iconEl);
+            nameWrap.appendChild(titleEl);
+
+            const valuesWrap = document.createElement('div');
+            valuesWrap.className = 'target-progress-values';
+
+            const currentEl = document.createElement('span');
+            currentEl.className = 'val-current';
+            currentEl.textContent = currentDisplay;
+
+            const sepEl = document.createElement('span');
+            sepEl.className = 'val-sep';
+            sepEl.textContent = '/';
+
+            const targetEl = document.createElement('span');
+            targetEl.className = 'val-target';
+            targetEl.textContent = `${targetDisplay} ${m.unit}`;
+
+            valuesWrap.appendChild(currentEl);
+            valuesWrap.appendChild(sepEl);
+            valuesWrap.appendChild(targetEl);
+
+            meta.appendChild(nameWrap);
+            meta.appendChild(valuesWrap);
+
+            const track = document.createElement('div');
+            track.className = 'target-progress-track';
+
+            const fill = document.createElement('div');
+            fill.className = `target-progress-fill ${fillClass}`;
+            fill.style.width = `${fillWidth}%`;
+
+            track.appendChild(fill);
+            row.appendChild(meta);
+            row.appendChild(track);
+            fragment.appendChild(row);
         });
 
-        container.innerHTML = html;
+        container.replaceChildren(fragment);
     }
 
     function initCompareSortListeners() {

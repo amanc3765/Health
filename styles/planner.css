@@ -380,11 +380,13 @@
 #summary-protein .progress-bar-fill { background: var(--macro-pro); }
 #summary-carbs .progress-bar-fill { background: var(--macro-carb); }
 #summary-fat .progress-bar-fill { background: var(--macro-fat); }
+#summary-fiber .progress-bar-fill { background: var(--macro-fiber); }
 
 #summary-calories .label { color: var(--macro-cal); }
 #summary-protein .label { color: var(--macro-pro); }
 #summary-carbs .label { color: var(--macro-carb); }
 #summary-fat .label { color: var(--macro-fat); }
+#summary-fiber .label { color: var(--macro-fiber); }
 
 .value.exceeded {
     color: var(--danger);

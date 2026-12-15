@@ -31,6 +31,8 @@
     --macro-carb-bg: rgba(59, 130, 246, 0.1);
     --macro-fat: #A78BFA;
     --macro-fat-bg: rgba(167, 139, 250, 0.1);
+    --macro-fiber: #10B981;
+    --macro-fiber-bg: rgba(16, 185, 129, 0.1);
 
     /* Actions & States */
     --accent-primary: #3B82F6;

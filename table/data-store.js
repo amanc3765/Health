@@ -17,8 +17,9 @@ window.TableModule.DataStore = (function () {
         macroRequirements: {
             calories: 2000,
             protein: 130,
-            carbs: 275,
-            fat: 60
+            carbs: 250,
+            fat: 60,
+            fiber: 35
         },
         currentActiveMeals: {
             meal1: [],
@@ -117,8 +118,9 @@ window.TableModule.DataStore = (function () {
                         state.macroRequirements = {
                             calories: safeNum(data.calories, 2000),
                             protein: safeNum(data.protein, 130),
-                            carbs: safeNum(data.carbs, 275),
-                            fat: safeNum(data.fat, 60)
+                            carbs: safeNum(data.carbs, 250),
+                            fat: safeNum(data.fat, 60),
+                            fiber: safeNum(data.fiber, 35)
                         };
                         return state.macroRequirements;
                     }

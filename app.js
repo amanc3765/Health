@@ -13,8 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
         goals: {
             calories: 2000,
             protein: 130,
-            carbs: 275,
-            fat: 60
+            carbs: 250,
+            fat: 60,
+            fiber: 35
         },
         profile: {
             weight: 86,
@@ -34,7 +35,8 @@ document.addEventListener('DOMContentLoaded', () => {
             calories: document.getElementById('goal-calories'),
             protein: document.getElementById('goal-protein'),
             carbs: document.getElementById('goal-carbs'),
-            fat: document.getElementById('goal-fat')
+            fat: document.getElementById('goal-fat'),
+            fiber: document.getElementById('goal-fiber')
         },
         profileInputs: {
             weight: document.getElementById('user-weight'),
@@ -49,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
             protein: document.getElementById('summary-protein'),
             carbs: document.getElementById('summary-carbs'),
             fat: document.getElementById('summary-fat'),
+            fiber: document.getElementById('summary-fiber'),
             price: document.getElementById('summary-price-value')
         },
         btnCalculate: document.getElementById('btn-calculate'),
@@ -136,6 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (data.protein) state.goals.protein = parseFloat(data.protein);
                     if (data.carbs) state.goals.carbs = parseFloat(data.carbs);
                     if (data.fat) state.goals.fat = parseFloat(data.fat);
+                    if (data.fiber) state.goals.fiber = parseFloat(data.fiber);
                 }
             }
         } catch (e) {}
@@ -197,7 +201,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             }
         }
-        if (parsed.goals) state.goals = parsed.goals;
+        if (parsed.goals) state.goals = { ...state.goals, ...parsed.goals };
         if (parsed.profile) state.profile = parsed.profile;
 
         // Restore profile inputs
@@ -213,6 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (elements.inputs.protein) elements.inputs.protein.value = state.goals.protein;
         if (elements.inputs.carbs) elements.inputs.carbs.value = state.goals.carbs;
         if (elements.inputs.fat) elements.inputs.fat.value = state.goals.fat;
+        if (elements.inputs.fiber) elements.inputs.fiber.value = state.goals.fiber || 35;
     }
 
     function resetPlanner() {
@@ -430,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateTotals() {
-        const daily = { calories: 0, protein: 0, carbs: 0, fat: 0, price: 0 };
+        const daily = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, price: 0 };
         const mealTotals = {
             meal1: { calories: 0, protein: 0, carbs: 0, fat: 0 },
             meal2: { calories: 0, protein: 0, carbs: 0, fat: 0 },
@@ -447,6 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     daily.protein += macros.protein;
                     daily.carbs += macros.carbs;
                     daily.fat += macros.fat;
+                    daily.fiber += macros.fiber;
                     daily.price += macros.price;
 
                     mealTotals[mealType].calories += macros.calories;
@@ -475,19 +481,20 @@ document.addEventListener('DOMContentLoaded', () => {
         updateSummaryRow(elements.summaries.protein, daily.protein, state.goals.protein, 'g');
         updateSummaryRow(elements.summaries.carbs, daily.carbs, state.goals.carbs, 'g');
         updateSummaryRow(elements.summaries.fat, daily.fat, state.goals.fat, 'g');
+        updateSummaryRow(elements.summaries.fiber, daily.fiber, state.goals.fiber || 35, 'g', true);
         
         if (elements.summaries.price) {
             elements.summaries.price.textContent = `₹${Math.round(daily.price)}`;
         }
     }
 
-    function updateSummaryRow(element, current, goal, unit) {
+    function updateSummaryRow(element, current, goal, unit, isMinimum = false) {
         if (!element) return;
         const fill = element.querySelector('.progress-bar-fill');
         const value = element.querySelector('.value');
 
-        const percentage = Math.min((current / goal) * 100, 100);
-        const isExceeded = current > goal;
+        const percentage = goal > 0 ? Math.min((current / goal) * 100, 100) : 0;
+        const isExceeded = !isMinimum && current > goal;
 
         fill.style.width = `${percentage}%`;
         fill.classList.toggle('exceeded', isExceeded);
@@ -539,6 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
             protein: food.protein * ratio,
             carbs: food.carbs * ratio,
             fat: food.fat * ratio,
+            fiber: (food.fiber || 0) * ratio,
             price: (food.price || 0) * ratio
         };
     }
@@ -556,6 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setupEventListeners() {
         // Goal Inputs
         Object.keys(elements.inputs).forEach(key => {
+            if (!elements.inputs[key]) return;
             elements.inputs[key].addEventListener('change', (e) => {
                 state.goals[key] = parseFloat(e.target.value) || 0;
                 saveToLocalStorage();

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Planner & Macro Tracker</title>
-    <link rel="stylesheet" href="styles/main.css?v=10">
+    <link rel="stylesheet" href="styles/main.css?v=11">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -114,11 +114,15 @@
                 </div>
                 <div class="input-group">
                     <label>Carbs</label>
-                    <input type="number" id="goal-carbs" value="275">
+                    <input type="number" id="goal-carbs" value="250">
                 </div>
                 <div class="input-group">
                     <label>Fat</label>
                     <input type="number" id="goal-fat" value="60">
+                </div>
+                <div class="input-group">
+                    <label>Fiber</label>
+                    <input type="number" id="goal-fiber" value="35">
                 </div>
             </div>
         </header>
@@ -186,7 +190,7 @@
                                 <div class="progress-bar-bg">
                                     <div class="progress-bar-fill"></div>
                                 </div>
-                                <span class="value">0 / 275g</span>
+                                <span class="value">0 / 250g</span>
                             </div>
                             <div class="macro-row" id="summary-fat">
                                 <span class="label">Fat</span>
@@ -194,6 +198,13 @@
                                     <div class="progress-bar-fill"></div>
                                 </div>
                                 <span class="value">0 / 60g</span>
+                            </div>
+                            <div class="macro-row" id="summary-fiber">
+                                <span class="label">Fiber</span>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill"></div>
+                                </div>
+                                <span class="value">0 / 35g</span>
                             </div>
                             <div class="macro-row" id="summary-price">
                                 <span class="label">Total Cost</span>
@@ -521,15 +532,15 @@
     </div>
 
     <!-- Modular Table Scripts -->
-    <script src="table/data-store.js?v=9"></script>
-    <script src="table/nutrition-popover.js?v=9"></script>
-    <script src="table/column-sort.js?v=9"></script>
-    <script src="table/drag-drop.js?v=9"></script>
-    <script src="table/table-renderer.js?v=9"></script>
-    <script src="table/modals.js?v=9"></script>
-    <script src="table/shopping.js?v=9"></script>
-    <script src="table/table.js?v=9"></script>
-    <script src="app.js?v=9"></script>
+    <script src="table/data-store.js?v=10"></script>
+    <script src="table/nutrition-popover.js?v=10"></script>
+    <script src="table/column-sort.js?v=10"></script>
+    <script src="table/drag-drop.js?v=10"></script>
+    <script src="table/table-renderer.js?v=10"></script>
+    <script src="table/modals.js?v=10"></script>
+    <script src="table/shopping.js?v=10"></script>
+    <script src="table/table.js?v=10"></script>
+    <script src="app.js?v=10"></script>
 </body>
 
 </html>
