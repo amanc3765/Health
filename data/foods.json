@@ -648,6 +648,18 @@
     "price": 5
   },
   {
+    "id": "organic_india_sat_isabgol",
+    "name": "Organic India Sat Isabgol Psyllium Husk",
+    "calories": 375.0,
+    "protein": 4.1,
+    "carbs": 89.5,
+    "fat": 0.0,
+    "fiber": 78.2,
+    "calorie_to_protein_ratio": 91.46,
+    "default_weight": 5,
+    "price": 260
+  },
+  {
     "id": "blueberries",
     "name": "Blueberries",
     "calories": 63.9,
