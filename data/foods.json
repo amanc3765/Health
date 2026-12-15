@@ -368,6 +368,18 @@
     "price": 18
   },
   {
+    "id": "guava",
+    "name": "Guava",
+    "calories": 68.0,
+    "protein": 2.6,
+    "carbs": 14.3,
+    "fat": 1.0,
+    "fiber": 5.4,
+    "calorie_to_protein_ratio": 26.15,
+    "default_weight": 100,
+    "price": 12
+  },
+  {
     "id": "beetroot",
     "name": "Beetroot",
     "calories": 43.0,
