@@ -46,6 +46,18 @@ window.TableModule.DataStore = (function () {
         return isNaN(num) ? fallback : num;
     }
 
+    // Helper: Sort saved meal plans alphabetically (natural, case-insensitive)
+    function sortSavedPlansAlphabetically(plans) {
+        if (!Array.isArray(plans)) return [];
+        return [...plans].sort((a, b) =>
+            String((a && a.name) || '').localeCompare(
+                String((b && b.name) || ''),
+                undefined,
+                { numeric: true, sensitivity: 'base' }
+            )
+        );
+    }
+
     // Backup saved plans to server disk
     function syncToDisk() {
         try {
@@ -125,7 +137,8 @@ window.TableModule.DataStore = (function () {
         try {
             const saved = localStorage.getItem(STORAGE_KEY_SAVED);
             if (saved && saved !== '[]' && saved !== 'null') {
-                state.savedPlans = JSON.parse(saved);
+                state.savedPlans = sortSavedPlansAlphabetically(JSON.parse(saved));
+                localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedPlans));
                 syncToDisk();
             } else {
                 const planPaths = ['/api/plans', 'data/saved_plans.json', '../data/saved_plans.json'];
@@ -136,7 +149,7 @@ window.TableModule.DataStore = (function () {
                             if (r.ok) {
                                 const data = await r.json();
                                 if (data && Array.isArray(data.savedPlans) && data.savedPlans.length > 0) {
-                                    state.savedPlans = data.savedPlans;
+                                    state.savedPlans = sortSavedPlansAlphabetically(data.savedPlans);
                                     localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedPlans));
                                     if (window.TableModule && window.TableModule.Controller && typeof window.TableModule.Controller.refresh === 'function') {
                                         window.TableModule.Controller.refresh();
@@ -381,6 +394,8 @@ window.TableModule.DataStore = (function () {
         } else {
             state.savedPlans.push(planData);
         }
+
+        state.savedPlans = sortSavedPlansAlphabetically(state.savedPlans);
 
         localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedPlans));
         syncToDisk();

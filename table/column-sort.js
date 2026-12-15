@@ -8,7 +8,7 @@ window.TableModule = window.TableModule || {};
 
 window.TableModule.ColumnSort = (function () {
     let currentFoodSort = null; // { column: 'calories', direction: 'desc' }
-    let currentPlanSort = { column: 'calories', direction: 'desc' };
+    let currentPlanSort = { column: 'name', direction: 'asc' };
 
     function getSortState() {
         return currentFoodSort;
@@ -24,7 +24,7 @@ window.TableModule.ColumnSort = (function () {
     }
 
     function resetCompare() {
-        currentPlanSort = { column: 'calories', direction: 'desc' };
+        currentPlanSort = { column: 'name', direction: 'asc' };
         updateCompareHeaderUI();
     }
 
@@ -122,16 +122,18 @@ window.TableModule.ColumnSort = (function () {
 
         sorted.sort((a, b) => {
             if (column === 'name') {
-                const nameA = (a.name || '').toLowerCase();
-                const nameB = (b.name || '').toLowerCase();
-                return direction === 'asc' ? nameA.localeCompare(nameB) : nameB.localeCompare(nameA);
+                const nameA = String(a.name || '');
+                const nameB = String(b.name || '');
+                return direction === 'asc'
+                    ? nameA.localeCompare(nameB, undefined, { numeric: true, sensitivity: 'base' })
+                    : nameB.localeCompare(nameA, undefined, { numeric: true, sensitivity: 'base' });
             }
 
             const valA = (a.totals && a.totals[column] !== undefined) ? parseFloat(a.totals[column]) || 0 : 0;
             const valB = (b.totals && b.totals[column] !== undefined) ? parseFloat(b.totals[column]) || 0 : 0;
 
             if (valA === valB) {
-                return (a.name || '').localeCompare(b.name || '');
+                return String(a.name || '').localeCompare(String(b.name || ''), undefined, { numeric: true, sensitivity: 'base' });
             }
 
             return direction === 'asc' ? valA - valB : valB - valA;

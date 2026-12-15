@@ -183,94 +183,6 @@
       }
     },
     {
-      "name": "Muli Paratha",
-      "date": "2026-09-26T03:48:27.302Z",
-      "meals": {
-        "meal1": [],
-        "meal2": [],
-        "meal3": []
-      },
-      "tableFoods": [],
-      "goals": {
-        "calories": 2000,
-        "protein": 100,
-        "carbs": 300,
-        "fat": 50
-      },
-      "profile": {
-        "weight": 86,
-        "height": 172,
-        "age": 30,
-        "gender": "male",
-        "activity": "1.2",
-        "goalType": "cut"
-      }
-    },
-    {
-      "name": "Palak Paratha",
-      "date": "2026-09-26T03:48:36.273Z",
-      "meals": {
-        "meal1": [],
-        "meal2": [],
-        "meal3": []
-      },
-      "tableFoods": [],
-      "goals": {
-        "calories": 2000,
-        "protein": 100,
-        "carbs": 300,
-        "fat": 50
-      },
-      "profile": {
-        "weight": 86,
-        "height": 172,
-        "age": 30,
-        "gender": "male",
-        "activity": "1.2",
-        "goalType": "cut"
-      }
-    },
-    {
-      "name": "Momo",
-      "date": "2026-09-26T03:48:51.296Z",
-      "tableFoods": [],
-      "meals": {
-        "meal1": [],
-        "meal2": [],
-        "meal3": []
-      },
-      "goals": {
-        "calories": 2000,
-        "protein": 150,
-        "carbs": 200,
-        "fat": 65
-      }
-    },
-    {
-      "name": "Dal Pitthi",
-      "date": "2026-09-26T03:49:08.525Z",
-      "meals": {
-        "meal1": [],
-        "meal2": [],
-        "meal3": []
-      },
-      "tableFoods": [],
-      "goals": {
-        "calories": 2000,
-        "protein": 100,
-        "carbs": 300,
-        "fat": 50
-      },
-      "profile": {
-        "weight": 86,
-        "height": 172,
-        "age": 30,
-        "gender": "male",
-        "activity": "1.2",
-        "goalType": "cut"
-      }
-    },
-    {
       "name": "2 - Bread + Besan",
       "date": "2026-10-01T06:03:26.196Z",
       "tableFoods": [
@@ -604,567 +516,6 @@
           {
             "foodId": "olive_oil",
             "weight": 20,
-            "buy": false,
-            "splitDay": false
-          }
-        ],
-        "meal2": [],
-        "meal3": []
-      },
-      "goals": {
-        "calories": 2000,
-        "protein": 150,
-        "carbs": 200,
-        "fat": 65
-      }
-    },
-    {
-      "name": "Soya Chaap",
-      "date": "2026-10-01T06:04:18.124Z",
-      "tableFoods": [
-        {
-          "foodId": "yoghurt",
-          "weight": 225,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "banana",
-          "weight": 200,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "blueberries",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "raw_flax_seeds",
-          "weight": 10,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_almonds",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_walnut",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "milld_high_protein_atta",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "aata",
-          "weight": 60,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "soyabean",
-          "weight": 60,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "oats",
-          "weight": 60,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "onion",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "tomato",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "capsicum",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "olive_oil",
-          "weight": 15,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "tomato_ketchup",
-          "weight": 25,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "soya_sauce",
-          "weight": 25,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        }
-      ],
-      "meals": {
-        "meal1": [
-          {
-            "foodId": "yoghurt",
-            "weight": 225,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "banana",
-            "weight": 200,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "blueberries",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "raw_flax_seeds",
-            "weight": 10,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_almonds",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_walnut",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "milld_high_protein_atta",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "aata",
-            "weight": 60,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "soyabean",
-            "weight": 60,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "oats",
-            "weight": 60,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "onion",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "tomato",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "capsicum",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "olive_oil",
-            "weight": 15,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "tomato_ketchup",
-            "weight": 25,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "soya_sauce",
-            "weight": 25,
-            "buy": false,
-            "splitDay": false
-          }
-        ],
-        "meal2": [],
-        "meal3": []
-      },
-      "goals": {
-        "calories": 2000,
-        "protein": 150,
-        "carbs": 200,
-        "fat": 65
-      }
-    },
-    {
-      "name": "7 - Aloo Sandwich",
-      "date": "2026-10-03T11:47:57.264Z",
-      "tableFoods": [
-        {
-          "foodId": "yoghurt",
-          "weight": 225,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "banana",
-          "weight": 200,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "blueberries",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "raw_flax_seeds",
-          "weight": 10,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_almonds",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_walnut",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "high_protein_bread",
-          "weight": 270,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "potato",
-          "weight": 300,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "safal_green_peas",
-          "weight": 75,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "soyabean",
-          "weight": 50,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "olive_oil",
-          "weight": 15,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "tomato_ketchup",
-          "weight": 25,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        }
-      ],
-      "meals": {
-        "meal1": [
-          {
-            "foodId": "yoghurt",
-            "weight": 225,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "banana",
-            "weight": 200,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "blueberries",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "raw_flax_seeds",
-            "weight": 10,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_almonds",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_walnut",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "high_protein_bread",
-            "weight": 270,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "potato",
-            "weight": 300,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "safal_green_peas",
-            "weight": 75,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "soyabean",
-            "weight": 50,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "olive_oil",
-            "weight": 15,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "tomato_ketchup",
-            "weight": 25,
-            "buy": false,
-            "splitDay": false
-          }
-        ],
-        "meal2": [],
-        "meal3": []
-      },
-      "goals": {
-        "calories": 2000,
-        "protein": 150,
-        "carbs": 200,
-        "fat": 65
-      }
-    },
-    {
-      "name": "6 - Aloo Paratha",
-      "date": "2026-10-03T11:51:02.902Z",
-      "tableFoods": [
-        {
-          "foodId": "yoghurt",
-          "weight": 225,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "banana",
-          "weight": 200,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "blueberries",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "raw_flax_seeds",
-          "weight": 10,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_almonds",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "happilo_walnut",
-          "weight": 20,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "milld_high_protein_atta",
-          "weight": 200,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "potato",
-          "weight": 300,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "onion",
-          "weight": 100,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "olive_oil",
-          "weight": 15,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "tomato_ketchup",
-          "weight": 25,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        }
-      ],
-      "meals": {
-        "meal1": [
-          {
-            "foodId": "yoghurt",
-            "weight": 225,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "banana",
-            "weight": 200,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "blueberries",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "raw_flax_seeds",
-            "weight": 10,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_almonds",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "happilo_walnut",
-            "weight": 20,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "milld_high_protein_atta",
-            "weight": 200,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "potato",
-            "weight": 300,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "onion",
-            "weight": 100,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "olive_oil",
-            "weight": 15,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "tomato_ketchup",
-            "weight": 25,
             "buy": false,
             "splitDay": false
           }
@@ -1528,6 +879,167 @@
       }
     },
     {
+      "name": "6 - Aloo Paratha",
+      "date": "2026-10-03T11:51:02.902Z",
+      "tableFoods": [
+        {
+          "foodId": "yoghurt",
+          "weight": 225,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "banana",
+          "weight": 200,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "blueberries",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "raw_flax_seeds",
+          "weight": 10,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_almonds",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_walnut",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "milld_high_protein_atta",
+          "weight": 200,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "potato",
+          "weight": 300,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "onion",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "olive_oil",
+          "weight": 15,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "tomato_ketchup",
+          "weight": 25,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        }
+      ],
+      "meals": {
+        "meal1": [
+          {
+            "foodId": "yoghurt",
+            "weight": 225,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "banana",
+            "weight": 200,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "blueberries",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "raw_flax_seeds",
+            "weight": 10,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_almonds",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_walnut",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "milld_high_protein_atta",
+            "weight": 200,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "potato",
+            "weight": 300,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "onion",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "olive_oil",
+            "weight": 15,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "tomato_ketchup",
+            "weight": 25,
+            "buy": false,
+            "splitDay": false
+          }
+        ],
+        "meal2": [],
+        "meal3": []
+      },
+      "goals": {
+        "calories": 2000,
+        "protein": 150,
+        "carbs": 200,
+        "fat": 65
+      }
+    },
+    {
       "name": "6 - Paneer Bhurjee",
       "date": "2026-10-03T13:53:22.420Z",
       "tableFoods": [
@@ -1702,8 +1214,8 @@
       }
     },
     {
-      "name": "Smoothie",
-      "date": "2026-10-03T14:02:52.986Z",
+      "name": "7 - Aloo Sandwich",
+      "date": "2026-10-03T11:47:57.264Z",
       "tableFoods": [
         {
           "foodId": "yoghurt",
@@ -1746,6 +1258,48 @@
           "buy": false,
           "splitDay": false,
           "mealType": "meal1"
+        },
+        {
+          "foodId": "high_protein_bread",
+          "weight": 270,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "potato",
+          "weight": 300,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "safal_green_peas",
+          "weight": 75,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "soyabean",
+          "weight": 50,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "olive_oil",
+          "weight": 15,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "tomato_ketchup",
+          "weight": 25,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
         }
       ],
       "meals": {
@@ -1783,6 +1337,42 @@
           {
             "foodId": "happilo_walnut",
             "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "high_protein_bread",
+            "weight": 270,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "potato",
+            "weight": 300,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "safal_green_peas",
+            "weight": 75,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "soyabean",
+            "weight": 50,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "olive_oil",
+            "weight": 15,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "tomato_ketchup",
+            "weight": 25,
             "buy": false,
             "splitDay": false
           }
@@ -1905,6 +1495,416 @@
           {
             "foodId": "soyabean",
             "weight": 50,
+            "buy": false,
+            "splitDay": false
+          }
+        ],
+        "meal2": [],
+        "meal3": []
+      },
+      "goals": {
+        "calories": 2000,
+        "protein": 150,
+        "carbs": 200,
+        "fat": 65
+      }
+    },
+    {
+      "name": "Dal Pitthi",
+      "date": "2026-09-26T03:49:08.525Z",
+      "meals": {
+        "meal1": [],
+        "meal2": [],
+        "meal3": []
+      },
+      "tableFoods": [],
+      "goals": {
+        "calories": 2000,
+        "protein": 100,
+        "carbs": 300,
+        "fat": 50
+      },
+      "profile": {
+        "weight": 86,
+        "height": 172,
+        "age": 30,
+        "gender": "male",
+        "activity": "1.2",
+        "goalType": "cut"
+      }
+    },
+    {
+      "name": "Momo",
+      "date": "2026-09-26T03:48:51.296Z",
+      "tableFoods": [],
+      "meals": {
+        "meal1": [],
+        "meal2": [],
+        "meal3": []
+      },
+      "goals": {
+        "calories": 2000,
+        "protein": 150,
+        "carbs": 200,
+        "fat": 65
+      }
+    },
+    {
+      "name": "Muli Paratha",
+      "date": "2026-09-26T03:48:27.302Z",
+      "meals": {
+        "meal1": [],
+        "meal2": [],
+        "meal3": []
+      },
+      "tableFoods": [],
+      "goals": {
+        "calories": 2000,
+        "protein": 100,
+        "carbs": 300,
+        "fat": 50
+      },
+      "profile": {
+        "weight": 86,
+        "height": 172,
+        "age": 30,
+        "gender": "male",
+        "activity": "1.2",
+        "goalType": "cut"
+      }
+    },
+    {
+      "name": "Palak Paratha",
+      "date": "2026-09-26T03:48:36.273Z",
+      "meals": {
+        "meal1": [],
+        "meal2": [],
+        "meal3": []
+      },
+      "tableFoods": [],
+      "goals": {
+        "calories": 2000,
+        "protein": 100,
+        "carbs": 300,
+        "fat": 50
+      },
+      "profile": {
+        "weight": 86,
+        "height": 172,
+        "age": 30,
+        "gender": "male",
+        "activity": "1.2",
+        "goalType": "cut"
+      }
+    },
+    {
+      "name": "Smoothie",
+      "date": "2026-10-03T14:02:52.986Z",
+      "tableFoods": [
+        {
+          "foodId": "yoghurt",
+          "weight": 225,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "banana",
+          "weight": 200,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "blueberries",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "raw_flax_seeds",
+          "weight": 10,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_almonds",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_walnut",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        }
+      ],
+      "meals": {
+        "meal1": [
+          {
+            "foodId": "yoghurt",
+            "weight": 225,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "banana",
+            "weight": 200,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "blueberries",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "raw_flax_seeds",
+            "weight": 10,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_almonds",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_walnut",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          }
+        ],
+        "meal2": [],
+        "meal3": []
+      },
+      "goals": {
+        "calories": 2000,
+        "protein": 150,
+        "carbs": 200,
+        "fat": 65
+      }
+    },
+    {
+      "name": "Soya Chaap",
+      "date": "2026-10-01T06:04:18.124Z",
+      "tableFoods": [
+        {
+          "foodId": "yoghurt",
+          "weight": 225,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "banana",
+          "weight": 200,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "blueberries",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "raw_flax_seeds",
+          "weight": 10,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_almonds",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "happilo_walnut",
+          "weight": 20,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "milld_high_protein_atta",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "aata",
+          "weight": 60,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "soyabean",
+          "weight": 60,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "oats",
+          "weight": 60,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "onion",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "tomato",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "capsicum",
+          "weight": 100,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "olive_oil",
+          "weight": 15,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "tomato_ketchup",
+          "weight": 25,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "soya_sauce",
+          "weight": 25,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        }
+      ],
+      "meals": {
+        "meal1": [
+          {
+            "foodId": "yoghurt",
+            "weight": 225,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "banana",
+            "weight": 200,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "blueberries",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "raw_flax_seeds",
+            "weight": 10,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_almonds",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "happilo_walnut",
+            "weight": 20,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "milld_high_protein_atta",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "aata",
+            "weight": 60,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "soyabean",
+            "weight": 60,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "oats",
+            "weight": 60,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "onion",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "tomato",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "capsicum",
+            "weight": 100,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "olive_oil",
+            "weight": 15,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "tomato_ketchup",
+            "weight": 25,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "soya_sauce",
+            "weight": 25,
             "buy": false,
             "splitDay": false
           }

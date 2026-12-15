@@ -721,11 +721,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Saved Plans Logic ---
 
+    function sortPlansAlphabetically(plans) {
+        if (!Array.isArray(plans)) return [];
+        return [...plans].sort((a, b) =>
+            String((a && a.name) || '').localeCompare(
+                String((b && b.name) || ''),
+                undefined,
+                { numeric: true, sensitivity: 'base' }
+            )
+        );
+    }
+
     function loadSavedPlans() {
         const saved = localStorage.getItem('mealPlannerSavedPlans');
         if (saved) {
             try {
-                state.savedPlans = JSON.parse(saved);
+                state.savedPlans = sortPlansAlphabetically(JSON.parse(saved));
             } catch (e) {
                 console.error('Failed to load saved plans', e);
                 state.savedPlans = [];
@@ -859,6 +870,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             state.savedPlans.push(newPlan);
         }
+
+        state.savedPlans = sortPlansAlphabetically(state.savedPlans);
 
         localStorage.setItem('mealPlannerSavedPlans', JSON.stringify(state.savedPlans));
 
