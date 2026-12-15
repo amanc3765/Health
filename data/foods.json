@@ -1,5 +1,16 @@
 [
   {
+    "id": "chicken_boneless",
+    "name": "Chicken Boneless",
+    "calories": 120.0,
+    "protein": 22.5,
+    "carbs": 0.0,
+    "fat": 2.6,
+    "calorie_to_protein_ratio": 5.33,
+    "default_weight": 100,
+    "price": 50
+  },
+  {
     "id": "whey",
     "name": "Whey",
     "calories": 394.39,
