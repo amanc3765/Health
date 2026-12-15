@@ -103,6 +103,17 @@
     "price": 65.33
   },
   {
+    "id": "egg",
+    "name": "Egg",
+    "calories": 143.0,
+    "protein": 12.6,
+    "carbs": 0.7,
+    "fat": 9.5,
+    "calorie_to_protein_ratio": 11.35,
+    "default_weight": 50,
+    "price": 20
+  },
+  {
     "id": "idli",
     "name": "High Protein Idli",
     "calories": 177.36,
