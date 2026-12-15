@@ -1,5 +1,16 @@
 [
   {
+    "id": "egg_white",
+    "name": "Egg White",
+    "calories": 52.0,
+    "protein": 10.9,
+    "carbs": 0.7,
+    "fat": 0.2,
+    "calorie_to_protein_ratio": 4.77,
+    "default_weight": 33,
+    "price": 30
+  },
+  {
     "id": "chicken_boneless",
     "name": "Chicken Boneless",
     "calories": 120.0,
