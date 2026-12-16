@@ -12,7 +12,7 @@
   },
   {
     "id": "chicken_boneless",
-    "name": "Chicken Boneless",
+    "name": "Chicken Breast Boneless",
     "calories": 120.0,
     "protein": 22.5,
     "carbs": 0.0,
@@ -34,11 +34,12 @@
   },
   {
     "id": "soyabean",
-    "name": "Soyabean",
+    "name": "Nutrela Soya Chunks",
     "calories": 354.1,
     "protein": 53.2,
     "carbs": 33.5,
     "fat": 0.8,
+    "fiber": 13.0,
     "calorie_to_protein_ratio": 6.66,
     "default_weight": 25,
     "price": 25
@@ -614,11 +615,12 @@
   },
   {
     "id": "rice",
-    "name": "Rice",
+    "name": "Raw Rice",
     "calories": 360.0,
     "protein": 6.0,
     "carbs": 80.0,
     "fat": 1.0,
+    "fiber": 1.3,
     "calorie_to_protein_ratio": 60.0,
     "default_weight": 100,
     "price": 7
