@@ -101,6 +101,23 @@ window.TableModule.Timeline = (function () {
         });
     }
 
+    // Group sorted items that share the exact same time into one checkpoint group
+    function groupItemsByTime(sortedItems) {
+        const groups = [];
+        sortedItems.forEach(item => {
+            const lastGroup = groups[groups.length - 1];
+            if (lastGroup && lastGroup.minutes === item.minutes) {
+                lastGroup.items.push(item);
+            } else {
+                groups.push({
+                    minutes: item.minutes,
+                    items: [item]
+                });
+            }
+        });
+        return groups;
+    }
+
     function syncToDisk() {
         try {
             if (typeof fetch !== 'function') return;
@@ -443,203 +460,226 @@ window.TableModule.Timeline = (function () {
             return;
         }
 
-        const firstUncheckedIndex = items.findIndex(it => !it.checked);
+        const groups = groupItemsByTime(items);
+        const firstUncheckedGroupIndex = groups.findIndex(g => g.items.some(it => !it.checked));
         const list = document.createElement('ol');
         list.className = 'timeline-list';
 
-        items.forEach((item, index) => {
+        groups.forEach((group, groupIndex) => {
             const li = document.createElement('li');
             li.className = 'timeline-item';
-            const itemColor = sanitizeColor(item.color);
-            if (itemColor !== 'default') {
-                li.classList.add(`color-${itemColor}`);
+            if (group.items.length > 1) {
+                li.classList.add('timeline-group');
             }
-            if (item.checked) {
+
+            const firstColoredItem = group.items.find(it => sanitizeColor(it.color) !== 'default');
+            const groupColor = firstColoredItem ? sanitizeColor(firstColoredItem.color) : 'default';
+            if (groupColor !== 'default') {
+                li.classList.add(`color-${groupColor}`);
+            }
+
+            const allGroupChecked = group.items.every(it => it.checked);
+            if (allGroupChecked) {
                 li.classList.add('completed');
-            } else if (index === firstUncheckedIndex) {
+            } else if (groupIndex === firstUncheckedGroupIndex) {
                 li.classList.add('next-up');
             }
-            li.dataset.itemId = item.id;
+            li.dataset.minutes = String(group.minutes);
 
-            // Left: Time in AM/PM
+            // Left: Shared Time in AM/PM
             const timeEl = document.createElement('span');
             timeEl.className = 'timeline-time-label';
-            timeEl.textContent = formatTimeAMPM(item.minutes);
+            timeEl.textContent = formatTimeAMPM(group.minutes);
 
-            // Middle: Checkpoint Dot
+            // Middle: Shared Checkpoint Dot
             const nodeCol = document.createElement('div');
             nodeCol.className = 'timeline-node-col';
             const dot = document.createElement('span');
             dot.className = 'timeline-checkpoint-dot';
             nodeCol.appendChild(dot);
 
-            // Right: Checkpoint Card
+            // Right: Single Shared Checkpoint Box holding 1 or more same-time items
             const card = document.createElement('div');
             card.className = 'timeline-card';
 
-            if (state.editingId === item.id) {
-                const editRow = document.createElement('div');
-                editRow.className = 'timeline-edit-row';
+            group.items.forEach((item) => {
+                const itemColor = sanitizeColor(item.color);
+                const row = document.createElement('div');
+                row.className = 'timeline-group-row';
+                if (itemColor !== 'default') {
+                    row.classList.add(`color-${itemColor}`);
+                }
+                if (item.checked) {
+                    row.classList.add('item-completed');
+                }
+                row.dataset.itemId = item.id;
 
-                const picker = buildTimePickerControls(item.minutes, 'timeline-edit');
-                const colorPicker = buildColorSwatchGroup(itemColor, null, 'timeline-color-picker');
+                if (state.editingId === item.id) {
+                    const editRow = document.createElement('div');
+                    editRow.className = 'timeline-edit-row';
 
-                const titleInput = document.createElement('input');
-                titleInput.type = 'text';
-                titleInput.className = 'timeline-task-input';
-                titleInput.id = 'timeline-edit-title';
-                titleInput.maxLength = MAX_TITLE_LENGTH;
-                titleInput.value = item.title;
-                titleInput.setAttribute('aria-label', 'Edit task');
+                    const picker = buildTimePickerControls(item.minutes, 'timeline-edit');
+                    const colorPicker = buildColorSwatchGroup(itemColor, null, 'timeline-color-picker');
 
-                const saveEdit = () => {
-                    const res = updateItem(
-                        item.id,
-                        picker.hourSelect.value,
-                        picker.minInput.value,
-                        picker.periodSelect.value,
-                        titleInput.value,
-                        colorPicker.getValue()
-                    );
-                    showError(res.ok ? '' : res.error);
-                };
+                    const titleInput = document.createElement('input');
+                    titleInput.type = 'text';
+                    titleInput.className = 'timeline-task-input';
+                    titleInput.id = 'timeline-edit-title';
+                    titleInput.maxLength = MAX_TITLE_LENGTH;
+                    titleInput.value = item.title;
+                    titleInput.setAttribute('aria-label', 'Edit task');
 
-                titleInput.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') {
-                        e.preventDefault();
-                        saveEdit();
-                    } else if (e.key === 'Escape') {
-                        e.preventDefault();
+                    const saveEdit = () => {
+                        const res = updateItem(
+                            item.id,
+                            picker.hourSelect.value,
+                            picker.minInput.value,
+                            picker.periodSelect.value,
+                            titleInput.value,
+                            colorPicker.getValue()
+                        );
+                        showError(res.ok ? '' : res.error);
+                    };
+
+                    titleInput.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            saveEdit();
+                        } else if (e.key === 'Escape') {
+                            e.preventDefault();
+                            state.editingId = null;
+                            showError('');
+                            render();
+                        }
+                    });
+
+                    const actionsWrap = document.createElement('div');
+                    actionsWrap.className = 'timeline-edit-actions';
+
+                    const btnSave = document.createElement('button');
+                    btnSave.type = 'button';
+                    btnSave.className = 'btn-save-weight';
+                    btnSave.title = 'Save changes';
+                    btnSave.setAttribute('aria-label', 'Save changes');
+                    btnSave.appendChild(createSvgIcon(14, 14, 3, [
+                        { tag: 'polyline', attrs: { points: '20 6 9 17 4 12' } }
+                    ]));
+                    btnSave.addEventListener('click', saveEdit);
+
+                    const btnCancel = document.createElement('button');
+                    btnCancel.type = 'button';
+                    btnCancel.className = 'btn-cancel-weight';
+                    btnCancel.title = 'Cancel';
+                    btnCancel.setAttribute('aria-label', 'Cancel edit');
+                    btnCancel.appendChild(createSvgIcon(14, 14, 2, [
+                        { tag: 'line', attrs: { x1: 18, y1: 6, x2: 6, y2: 18 } },
+                        { tag: 'line', attrs: { x1: 6, y1: 6, x2: 18, y2: 18 } }
+                    ]));
+                    btnCancel.addEventListener('click', () => {
                         state.editingId = null;
                         showError('');
                         render();
+                    });
+
+                    actionsWrap.appendChild(btnSave);
+                    actionsWrap.appendChild(btnCancel);
+
+                    editRow.appendChild(picker.wrapper);
+                    editRow.appendChild(colorPicker.element);
+                    editRow.appendChild(titleInput);
+                    editRow.appendChild(actionsWrap);
+                    row.appendChild(editRow);
+                } else {
+                    const checkLabel = document.createElement('label');
+                    checkLabel.className = 'timeline-check-label';
+
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.className = 'timeline-checkbox';
+                    checkbox.checked = item.checked;
+                    checkbox.setAttribute('aria-label', `${formatTimeAMPM(item.minutes)} — ${item.title}`);
+                    checkbox.addEventListener('change', () => {
+                        toggleItem(item.id);
+                    });
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'timeline-task-text';
+                    textSpan.textContent = item.title;
+
+                    checkLabel.appendChild(checkbox);
+                    checkLabel.appendChild(textSpan);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'timeline-card-actions';
+
+                    if (state.colorPickerOpenId === item.id) {
+                        const quickBar = buildColorSwatchGroup(
+                            itemColor,
+                            (chosenColor) => setItemColor(item.id, chosenColor),
+                            'timeline-quick-color-bar'
+                        );
+                        actions.appendChild(quickBar.element);
                     }
-                });
 
-                const actionsWrap = document.createElement('div');
-                actionsWrap.className = 'timeline-edit-actions';
+                    const btnColor = document.createElement('button');
+                    btnColor.type = 'button';
+                    btnColor.className = 'btn-timeline-color';
+                    if (state.colorPickerOpenId === item.id) btnColor.classList.add('active');
+                    btnColor.title = 'Change checkpoint color';
+                    btnColor.setAttribute('aria-label', 'Change checkpoint color');
+                    const colorDot = document.createElement('span');
+                    colorDot.className = `btn-timeline-color-dot swatch-${itemColor}`;
+                    btnColor.appendChild(colorDot);
+                    btnColor.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        state.colorPickerOpenId = state.colorPickerOpenId === item.id ? null : item.id;
+                        render();
+                    });
 
-                const btnSave = document.createElement('button');
-                btnSave.type = 'button';
-                btnSave.className = 'btn-save-weight';
-                btnSave.title = 'Save changes';
-                btnSave.setAttribute('aria-label', 'Save changes');
-                btnSave.appendChild(createSvgIcon(14, 14, 3, [
-                    { tag: 'polyline', attrs: { points: '20 6 9 17 4 12' } }
-                ]));
-                btnSave.addEventListener('click', saveEdit);
+                    const btnEdit = document.createElement('button');
+                    btnEdit.type = 'button';
+                    btnEdit.className = 'btn-edit-weight';
+                    btnEdit.title = 'Edit time or item';
+                    btnEdit.setAttribute('aria-label', 'Edit item');
+                    btnEdit.appendChild(createSvgIcon(14, 14, 2, [
+                        { tag: 'path', attrs: { d: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' } },
+                        { tag: 'path', attrs: { d: 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' } }
+                    ]));
+                    btnEdit.addEventListener('click', () => {
+                        state.editingId = item.id;
+                        state.colorPickerOpenId = null;
+                        showError('');
+                        render();
+                        const editInput = document.getElementById('timeline-edit-title');
+                        if (editInput) {
+                            editInput.focus();
+                            editInput.select();
+                        }
+                    });
 
-                const btnCancel = document.createElement('button');
-                btnCancel.type = 'button';
-                btnCancel.className = 'btn-cancel-weight';
-                btnCancel.title = 'Cancel';
-                btnCancel.setAttribute('aria-label', 'Cancel edit');
-                btnCancel.appendChild(createSvgIcon(14, 14, 2, [
-                    { tag: 'line', attrs: { x1: 18, y1: 6, x2: 6, y2: 18 } },
-                    { tag: 'line', attrs: { x1: 6, y1: 6, x2: 18, y2: 18 } }
-                ]));
-                btnCancel.addEventListener('click', () => {
-                    state.editingId = null;
-                    showError('');
-                    render();
-                });
+                    const btnDelete = document.createElement('button');
+                    btnDelete.type = 'button';
+                    btnDelete.className = 'btn-table-remove';
+                    btnDelete.title = 'Remove item';
+                    btnDelete.setAttribute('aria-label', 'Remove item');
+                    btnDelete.appendChild(createSvgIcon(14, 14, 2, [
+                        { tag: 'line', attrs: { x1: 18, y1: 6, x2: 6, y2: 18 } },
+                        { tag: 'line', attrs: { x1: 6, y1: 6, x2: 18, y2: 18 } }
+                    ]));
+                    btnDelete.addEventListener('click', () => {
+                        deleteItem(item.id);
+                    });
 
-                actionsWrap.appendChild(btnSave);
-                actionsWrap.appendChild(btnCancel);
+                    actions.appendChild(btnColor);
+                    actions.appendChild(btnEdit);
+                    actions.appendChild(btnDelete);
 
-                editRow.appendChild(picker.wrapper);
-                editRow.appendChild(colorPicker.element);
-                editRow.appendChild(titleInput);
-                editRow.appendChild(actionsWrap);
-                card.appendChild(editRow);
-            } else {
-                const checkLabel = document.createElement('label');
-                checkLabel.className = 'timeline-check-label';
-
-                const checkbox = document.createElement('input');
-                checkbox.type = 'checkbox';
-                checkbox.className = 'timeline-checkbox';
-                checkbox.checked = item.checked;
-                checkbox.setAttribute('aria-label', `${formatTimeAMPM(item.minutes)} — ${item.title}`);
-                checkbox.addEventListener('change', () => {
-                    toggleItem(item.id);
-                });
-
-                const textSpan = document.createElement('span');
-                textSpan.className = 'timeline-task-text';
-                textSpan.textContent = item.title;
-
-                checkLabel.appendChild(checkbox);
-                checkLabel.appendChild(textSpan);
-
-                const actions = document.createElement('div');
-                actions.className = 'timeline-card-actions';
-
-                if (state.colorPickerOpenId === item.id) {
-                    const quickBar = buildColorSwatchGroup(
-                        itemColor,
-                        (chosenColor) => setItemColor(item.id, chosenColor),
-                        'timeline-quick-color-bar'
-                    );
-                    actions.appendChild(quickBar.element);
+                    row.appendChild(checkLabel);
+                    row.appendChild(actions);
                 }
 
-                const btnColor = document.createElement('button');
-                btnColor.type = 'button';
-                btnColor.className = 'btn-timeline-color';
-                if (state.colorPickerOpenId === item.id) btnColor.classList.add('active');
-                btnColor.title = 'Change checkpoint color';
-                btnColor.setAttribute('aria-label', 'Change checkpoint color');
-                const colorDot = document.createElement('span');
-                colorDot.className = `btn-timeline-color-dot swatch-${itemColor}`;
-                btnColor.appendChild(colorDot);
-                btnColor.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    state.colorPickerOpenId = state.colorPickerOpenId === item.id ? null : item.id;
-                    render();
-                });
-
-                const btnEdit = document.createElement('button');
-                btnEdit.type = 'button';
-                btnEdit.className = 'btn-edit-weight';
-                btnEdit.title = 'Edit time or item';
-                btnEdit.setAttribute('aria-label', 'Edit item');
-                btnEdit.appendChild(createSvgIcon(14, 14, 2, [
-                    { tag: 'path', attrs: { d: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' } },
-                    { tag: 'path', attrs: { d: 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' } }
-                ]));
-                btnEdit.addEventListener('click', () => {
-                    state.editingId = item.id;
-                    state.colorPickerOpenId = null;
-                    showError('');
-                    render();
-                    const editInput = document.getElementById('timeline-edit-title');
-                    if (editInput) {
-                        editInput.focus();
-                        editInput.select();
-                    }
-                });
-
-                const btnDelete = document.createElement('button');
-                btnDelete.type = 'button';
-                btnDelete.className = 'btn-table-remove';
-                btnDelete.title = 'Remove item';
-                btnDelete.setAttribute('aria-label', 'Remove item');
-                btnDelete.appendChild(createSvgIcon(14, 14, 2, [
-                    { tag: 'line', attrs: { x1: 18, y1: 6, x2: 6, y2: 18 } },
-                    { tag: 'line', attrs: { x1: 6, y1: 6, x2: 18, y2: 18 } }
-                ]));
-                btnDelete.addEventListener('click', () => {
-                    deleteItem(item.id);
-                });
-
-                actions.appendChild(btnColor);
-                actions.appendChild(btnEdit);
-                actions.appendChild(btnDelete);
-
-                card.appendChild(checkLabel);
-                card.appendChild(actions);
-            }
+                card.appendChild(row);
+            });
 
             li.appendChild(timeEl);
             li.appendChild(nodeCol);

@@ -184,7 +184,7 @@
 .timeline-item {
     display: grid;
     grid-template-columns: 92px 34px 1fr;
-    align-items: center;
+    align-items: start;
     gap: 0;
     position: relative;
 }
@@ -198,6 +198,7 @@
     font-variant-numeric: tabular-nums;
     color: #93C5FD;
     text-align: right;
+    padding-top: 12px;
     padding-right: 12px;
     white-space: nowrap;
     user-select: none;
@@ -212,6 +213,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-top: 15px;
     position: relative;
     z-index: 1;
 }
@@ -238,23 +240,16 @@
     box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 8px rgba(16, 185, 129, 0.45);
 }
 
-/* Task Checkpoint Card */
+/* Task Checkpoint Card (single or grouped same-time items) */
 .timeline-card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
     margin-left: 10px;
-    padding: 11px 14px;
     border-radius: var(--radius-md);
     background: rgba(15, 23, 42, 0.55);
     border: 1px solid var(--border-subtle);
-    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-}
-
-.timeline-card:hover {
-    background: rgba(30, 41, 59, 0.8);
-    border-color: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+    transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 .timeline-item.next-up .timeline-card {
@@ -265,6 +260,27 @@
 .timeline-item.completed .timeline-card {
     background: rgba(15, 23, 42, 0.32);
     border-color: rgba(16, 185, 129, 0.2);
+}
+
+.timeline-group-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.timeline-group-row + .timeline-group-row {
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.timeline-group-row:hover {
+    background: rgba(30, 41, 59, 0.65);
+}
+
+.timeline-group-row.item-completed {
+    background: rgba(15, 23, 42, 0.24);
 }
 
 .timeline-check-label {
@@ -323,7 +339,7 @@
     transition: color 0.18s ease;
 }
 
-.timeline-item.completed .timeline-task-text {
+.timeline-group-row.item-completed .timeline-task-text {
     color: var(--text-tertiary);
     text-decoration: line-through;
 }
@@ -337,8 +353,8 @@
     transition: opacity 0.15s ease;
 }
 
-.timeline-card:hover .timeline-card-actions,
-.timeline-card:focus-within .timeline-card-actions {
+.timeline-group-row:hover .timeline-card-actions,
+.timeline-group-row:focus-within .timeline-card-actions {
     opacity: 1;
 }
 
@@ -469,13 +485,13 @@
     border: 1.5px solid rgba(255, 255, 255, 0.4);
 }
 
-/* Milestone Checkpoint Color Themes */
-.timeline-item.color-yellow { --cp-color: #F59E0B; --cp-bg: rgba(245, 158, 11, 0.12); --cp-border: rgba(245, 158, 11, 0.35); --cp-glow: rgba(245, 158, 11, 0.5); }
-.timeline-item.color-green  { --cp-color: #10B981; --cp-bg: rgba(16, 185, 129, 0.12); --cp-border: rgba(16, 185, 129, 0.35); --cp-glow: rgba(16, 185, 129, 0.5); }
-.timeline-item.color-blue   { --cp-color: #3B82F6; --cp-bg: rgba(59, 130, 246, 0.13); --cp-border: rgba(59, 130, 246, 0.38); --cp-glow: rgba(59, 130, 246, 0.5); }
-.timeline-item.color-purple { --cp-color: #A78BFA; --cp-bg: rgba(167, 139, 250, 0.13); --cp-border: rgba(167, 139, 250, 0.38); --cp-glow: rgba(167, 139, 250, 0.5); }
-.timeline-item.color-red    { --cp-color: #EF4444; --cp-bg: rgba(239, 68, 68, 0.12); --cp-border: rgba(239, 68, 68, 0.35); --cp-glow: rgba(239, 68, 68, 0.5); }
-.timeline-item.color-teal   { --cp-color: #14B8A6; --cp-bg: rgba(20, 184, 166, 0.12); --cp-border: rgba(20, 184, 166, 0.35); --cp-glow: rgba(20, 184, 166, 0.5); }
+/* Milestone Checkpoint Color Themes (Rail Dot, Time Label, & Individual Rows) */
+.color-yellow { --cp-color: #F59E0B; --cp-bg: rgba(245, 158, 11, 0.12); --cp-border: rgba(245, 158, 11, 0.35); --cp-glow: rgba(245, 158, 11, 0.5); }
+.color-green  { --cp-color: #10B981; --cp-bg: rgba(16, 185, 129, 0.12); --cp-border: rgba(16, 185, 129, 0.35); --cp-glow: rgba(16, 185, 129, 0.5); }
+.color-blue   { --cp-color: #3B82F6; --cp-bg: rgba(59, 130, 246, 0.13); --cp-border: rgba(59, 130, 246, 0.38); --cp-glow: rgba(59, 130, 246, 0.5); }
+.color-purple { --cp-color: #A78BFA; --cp-bg: rgba(167, 139, 250, 0.13); --cp-border: rgba(167, 139, 250, 0.38); --cp-glow: rgba(167, 139, 250, 0.5); }
+.color-red    { --cp-color: #EF4444; --cp-bg: rgba(239, 68, 68, 0.12); --cp-border: rgba(239, 68, 68, 0.35); --cp-glow: rgba(239, 68, 68, 0.5); }
+.color-teal   { --cp-color: #14B8A6; --cp-bg: rgba(20, 184, 166, 0.12); --cp-border: rgba(20, 184, 166, 0.35); --cp-glow: rgba(20, 184, 166, 0.5); }
 
 .timeline-item[class*="color-"] .timeline-time-label {
     color: var(--cp-color);
@@ -488,13 +504,21 @@
 }
 
 .timeline-item[class*="color-"] .timeline-card {
-    background: var(--cp-bg);
     border-color: var(--cp-border);
+}
+
+.timeline-group-row[class*="color-"] {
+    background: var(--cp-bg);
     border-left: 3.5px solid var(--cp-color);
 }
 
-.timeline-item[class*="color-"] .timeline-card:hover {
+.timeline-group-row[class*="color-"]:hover {
     filter: brightness(1.08);
+}
+
+.timeline-group-row[class*="color-"].item-completed {
+    background: rgba(15, 23, 42, 0.35);
+    border-left: 3.5px solid var(--cp-color);
 }
 
 .timeline-item[class*="color-"].completed .timeline-time-label {
@@ -502,9 +526,7 @@
 }
 
 .timeline-item[class*="color-"].completed .timeline-card {
-    background: rgba(15, 23, 42, 0.38);
     border-color: rgba(148, 163, 184, 0.15);
-    border-left: 3.5px solid var(--cp-color);
 }
 
 .timeline-item[class*="color-"].completed .timeline-checkpoint-dot {
@@ -571,6 +593,9 @@
 
     .timeline-card {
         margin-left: 6px;
+    }
+
+    .timeline-group-row {
         padding: 10px 10px;
     }
 }
