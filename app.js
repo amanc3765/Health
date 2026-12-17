@@ -1054,33 +1054,46 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Tab Navigation: Meal Plan Table vs Shopping ---
+    // --- Tab Navigation: Meal Plan Table, Shopping, & Timeline ---
     const tabBtnTable = document.getElementById('tab-btn-table');
     const tabBtnShopping = document.getElementById('tab-btn-shopping');
+    const tabBtnTimeline = document.getElementById('tab-btn-timeline');
     const viewTable = document.getElementById('view-table');
     const viewShopping = document.getElementById('view-shopping');
+    const viewTimeline = document.getElementById('view-timeline');
     const viewPlanner = document.getElementById('view-planner');
 
     function switchViewTab(tab) {
         document.body.classList.add('table-page');
         if (viewPlanner) viewPlanner.classList.add('hidden');
 
-        if (tab === 'shopping') {
-            if (tabBtnShopping) tabBtnShopping.classList.add('active');
-            if (tabBtnTable) tabBtnTable.classList.remove('active');
-            if (viewShopping) viewShopping.classList.remove('hidden');
-            if (viewTable) viewTable.classList.add('hidden');
+        const isShopping = tab === 'shopping';
+        const isTimeline = tab === 'timeline';
+        const isTable = !isShopping && !isTimeline;
+
+        if (tabBtnTable) tabBtnTable.classList.toggle('active', isTable);
+        if (tabBtnShopping) tabBtnShopping.classList.toggle('active', isShopping);
+        if (tabBtnTimeline) tabBtnTimeline.classList.toggle('active', isTimeline);
+
+        if (viewTable) viewTable.classList.toggle('hidden', !isTable);
+        if (viewShopping) viewShopping.classList.toggle('hidden', !isShopping);
+        if (viewTimeline) viewTimeline.classList.toggle('hidden', !isTimeline);
+
+        if (isShopping) {
             if (window.TableModule && window.TableModule.Shopping) {
                 window.TableModule.Shopping.refresh();
             }
             if (window.history && window.history.replaceState) {
                 window.history.replaceState(null, '', '#shopping');
             }
+        } else if (isTimeline) {
+            if (window.TableModule && window.TableModule.Timeline) {
+                window.TableModule.Timeline.init();
+            }
+            if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '#timeline');
+            }
         } else {
-            if (tabBtnTable) tabBtnTable.classList.add('active');
-            if (tabBtnShopping) tabBtnShopping.classList.remove('active');
-            if (viewTable) viewTable.classList.remove('hidden');
-            if (viewShopping) viewShopping.classList.add('hidden');
             if (window.MealPlanTable) {
                 window.MealPlanTable.refresh();
             }
@@ -1092,10 +1105,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tabBtnTable) tabBtnTable.addEventListener('click', () => switchViewTab('table'));
     if (tabBtnShopping) tabBtnShopping.addEventListener('click', () => switchViewTab('shopping'));
+    if (tabBtnTimeline) tabBtnTimeline.addEventListener('click', () => switchViewTab('timeline'));
 
-    // Check hash on startup (Meal Plan Table is default unless #shopping is specified)
+    // Check hash on startup (Meal Plan Table is default unless #shopping or #timeline is specified)
     if (window.location.hash === '#shopping') {
         switchViewTab('shopping');
+    } else if (window.location.hash === '#timeline') {
+        switchViewTab('timeline');
     } else {
         switchViewTab('table');
     }

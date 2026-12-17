@@ -65,6 +65,9 @@ window.TableModule.Controller = (function () {
         if (window.TableModule.Shopping && typeof window.TableModule.Shopping.init === 'function') {
             window.TableModule.Shopping.init();
         }
+        if (window.TableModule.Timeline && typeof window.TableModule.Timeline.init === 'function') {
+            window.TableModule.Timeline.init();
+        }
 
         setupToolbarEvents();
         setupStorageSync();

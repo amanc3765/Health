@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Planner & Macro Tracker</title>
-    <link rel="stylesheet" href="styles/main.css?v=11">
+    <link rel="stylesheet" href="styles/main.css?v=12">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -47,6 +47,13 @@
                             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                         </svg>
                         <span>Shopping</span>
+                    </button>
+                    <button type="button" id="tab-btn-timeline" class="nav-tab" title="Daily Timeline Checklist">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Timeline</span>
                     </button>
                 </nav>
 
@@ -445,6 +452,77 @@
                 </div>
             </main>
         </div>
+
+        <!-- Daily Timeline Tab View -->
+        <div id="view-timeline" class="view-container hidden">
+            <main class="timeline-view-container">
+                <!-- Timeline Toolbar: Add Checkpoint & Global Uncheck -->
+                <section class="table-toolbar">
+                    <form id="timeline-add-form" class="timeline-add-form" novalidate>
+                        <div class="timeline-time-picker" title="Select time (AM/PM)">
+                            <select id="timeline-hour-select" class="timeline-time-select" aria-label="Hour">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7" selected>7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <span class="timeline-time-colon">:</span>
+                            <input type="number" id="timeline-minute-input" class="timeline-minute-input" min="0" max="59" step="5" value="00" aria-label="Minute">
+                            <select id="timeline-period-select" class="timeline-time-select timeline-period-select" aria-label="AM or PM">
+                                <option value="AM" selected>AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+
+                        <input type="text" id="timeline-task-input" class="timeline-task-input" maxlength="200" placeholder="Add daily item (e.g. Morning walk, Breakfast, Gym)..." autocomplete="off" aria-label="Work item">
+
+                        <button type="submit" id="btn-timeline-add" class="action-btn">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span>Add</span>
+                        </button>
+                    </form>
+
+                    <div class="table-toolbar-right">
+                        <button type="button" id="btn-timeline-uncheck-all" class="btn-secondary-action" title="Uncheck all items to start a new day">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            <span>Uncheck All</span>
+                        </button>
+                    </div>
+                </section>
+
+                <div id="timeline-form-error" class="timeline-form-error hidden" role="alert"></div>
+
+                <!-- Chronological Timeline Panel -->
+                <section class="meal-plan-table-container timeline-panel">
+                    <div class="table-panel-header">
+                        <div class="table-panel-title">
+                            <h3>Daily Timeline</h3>
+                            <span class="table-panel-badge" id="timeline-progress-badge">0 / 0 done</span>
+                        </div>
+                    </div>
+                    <div class="timeline-progress-bar-wrap">
+                        <div class="timeline-progress-bar-fill" id="timeline-progress-fill"></div>
+                    </div>
+                    <div id="timeline-list-container" class="timeline-scroll-wrapper">
+                        <!-- Checkpoints injected by timeline.js -->
+                    </div>
+                </section>
+            </main>
+        </div>
     </div>
 
     <!-- Drag Image (Hidden) -->
@@ -532,15 +610,16 @@
     </div>
 
     <!-- Modular Table Scripts -->
-    <script src="table/data-store.js?v=10"></script>
-    <script src="table/nutrition-popover.js?v=10"></script>
-    <script src="table/column-sort.js?v=10"></script>
-    <script src="table/drag-drop.js?v=10"></script>
-    <script src="table/table-renderer.js?v=10"></script>
-    <script src="table/modals.js?v=10"></script>
-    <script src="table/shopping.js?v=10"></script>
-    <script src="table/table.js?v=10"></script>
-    <script src="app.js?v=10"></script>
+    <script src="table/data-store.js?v=11"></script>
+    <script src="table/nutrition-popover.js?v=11"></script>
+    <script src="table/column-sort.js?v=11"></script>
+    <script src="table/drag-drop.js?v=11"></script>
+    <script src="table/table-renderer.js?v=11"></script>
+    <script src="table/modals.js?v=11"></script>
+    <script src="table/shopping.js?v=11"></script>
+    <script src="table/timeline.js?v=11"></script>
+    <script src="table/table.js?v=11"></script>
+    <script src="app.js?v=11"></script>
 </body>
 
 </html>

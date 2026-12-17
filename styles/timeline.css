@@ -1,0 +1,429 @@
+/**
+ * Daily Timeline Tab Styles
+ * Vertical chronological checkpoint timeline with AM/PM times and checkboxes.
+ */
+
+.timeline-view-container {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Add Item Toolbar */
+.timeline-add-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    flex-wrap: wrap;
+}
+
+.timeline-time-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0 8px;
+    height: 36px;
+    transition: border-color 0.2s;
+}
+
+.timeline-time-picker:focus-within {
+    border-color: var(--accent-primary);
+}
+
+.timeline-time-select,
+.timeline-minute-input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    cursor: pointer;
+    padding: 4px 2px;
+}
+
+.timeline-time-select option {
+    background: #1E293B;
+    color: var(--text-primary);
+}
+
+.timeline-minute-input {
+    width: 34px;
+    text-align: center;
+    cursor: text;
+    -moz-appearance: textfield;
+}
+
+.timeline-minute-input::-webkit-outer-spin-button,
+.timeline-minute-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.timeline-time-colon {
+    color: var(--text-tertiary);
+    font-weight: 700;
+    user-select: none;
+}
+
+.timeline-period-select {
+    margin-left: 2px;
+    padding-left: 6px;
+    border-left: 1px solid var(--border-subtle);
+    color: #60A5FA;
+    font-weight: 600;
+}
+
+.timeline-task-input {
+    flex: 1;
+    min-width: 200px;
+    height: 36px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0 12px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.timeline-task-input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.timeline-task-input:focus {
+    border-color: var(--accent-primary);
+}
+
+.timeline-form-error {
+    font-size: var(--font-size-xs);
+    color: var(--danger);
+    padding: 0 4px;
+    min-height: 0;
+}
+
+.timeline-form-error.hidden {
+    display: none;
+}
+
+/* Main Timeline Panel */
+.timeline-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.timeline-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-progress-bar-wrap {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    width: 100%;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.timeline-progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--success));
+    transition: width 0.3s ease;
+}
+
+.timeline-scroll-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px 28px;
+}
+
+/* Vertical Timeline Track */
+.timeline-list {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 108px;
+    top: 22px;
+    bottom: 22px;
+    width: 2px;
+    background: linear-gradient(
+        180deg,
+        rgba(59, 130, 246, 0.5) 0%,
+        rgba(148, 163, 184, 0.22) 100%
+    );
+    border-radius: 2px;
+}
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 92px 34px 1fr;
+    align-items: center;
+    gap: 0;
+    position: relative;
+}
+
+/* Time Column */
+.timeline-time-label {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #93C5FD;
+    text-align: right;
+    padding-right: 12px;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.timeline-item.completed .timeline-time-label {
+    color: var(--text-tertiary);
+}
+
+/* Checkpoint Rail Dot */
+.timeline-node-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-checkpoint-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--bg-main);
+    border: 2.5px solid var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9);
+    transition: all 0.2s ease;
+}
+
+.timeline-item.next-up .timeline-checkpoint-dot {
+    border-color: #60A5FA;
+    background: rgba(59, 130, 246, 0.35);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 10px rgba(59, 130, 246, 0.65);
+}
+
+.timeline-item.completed .timeline-checkpoint-dot {
+    background: var(--success);
+    border-color: var(--success);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 8px rgba(16, 185, 129, 0.45);
+}
+
+/* Task Checkpoint Card */
+.timeline-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-left: 10px;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border-subtle);
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.timeline-card:hover {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(148, 163, 184, 0.22);
+}
+
+.timeline-item.next-up .timeline-card {
+    border-color: rgba(59, 130, 246, 0.35);
+    background: rgba(30, 41, 59, 0.72);
+}
+
+.timeline-item.completed .timeline-card {
+    background: rgba(15, 23, 42, 0.32);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.timeline-check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    user-select: none;
+}
+
+.timeline-checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--text-tertiary);
+    background: rgba(15, 23, 42, 0.7);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+    position: relative;
+}
+
+.timeline-checkbox:hover {
+    border-color: var(--accent-hover);
+}
+
+.timeline-checkbox:checked {
+    background: var(--success);
+    border-color: var(--success);
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+}
+
+.timeline-checkbox:checked::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.timeline-task-text {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.4;
+    word-break: break-word;
+    transition: color 0.18s ease;
+}
+
+.timeline-item.completed .timeline-task-text {
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+}
+
+.timeline-card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+}
+
+.timeline-card:hover .timeline-card-actions,
+.timeline-card:focus-within .timeline-card-actions {
+    opacity: 1;
+}
+
+/* Inline Edit Row inside Card */
+.timeline-edit-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.timeline-edit-row .timeline-task-input {
+    min-width: 150px;
+    height: 32px;
+}
+
+.timeline-edit-row .timeline-time-picker {
+    height: 32px;
+}
+
+.timeline-edit-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Empty State */
+.timeline-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 56px 20px;
+    color: var(--text-secondary);
+    gap: 10px;
+}
+
+.timeline-empty-icon {
+    color: var(--text-tertiary);
+    opacity: 0.6;
+}
+
+.timeline-empty-title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.timeline-empty-subtitle {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    max-width: 380px;
+}
+
+#btn-timeline-uncheck-all:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .timeline-view-container {
+        padding: 0 12px 20px;
+    }
+
+    .timeline-scroll-wrapper {
+        padding: 16px 12px 24px;
+    }
+
+    .timeline-list::before {
+        left: 84px;
+    }
+
+    .timeline-item {
+        grid-template-columns: 70px 28px 1fr;
+    }
+
+    .timeline-time-label {
+        font-size: 12.5px;
+        padding-right: 8px;
+    }
+
+    .timeline-card {
+        margin-left: 6px;
+        padding: 10px 10px;
+    }
+}
