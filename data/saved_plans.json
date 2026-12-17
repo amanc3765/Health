@@ -47,15 +47,15 @@
           "mealType": "meal1"
         },
         {
-          "foodId": "chicken_boneless",
-          "weight": 200,
+          "foodId": "soyabean",
+          "weight": 30,
           "buy": false,
           "splitDay": false,
           "mealType": "meal1"
         },
         {
-          "foodId": "soyabean",
-          "weight": 30,
+          "foodId": "chicken_boneless",
+          "weight": 200,
           "buy": false,
           "splitDay": false,
           "mealType": "meal1"
@@ -69,6 +69,13 @@
         },
         {
           "foodId": "olive_oil",
+          "weight": 10,
+          "buy": false,
+          "splitDay": false,
+          "mealType": "meal1"
+        },
+        {
+          "foodId": "organic_india_sat_isabgol",
           "weight": 10,
           "buy": false,
           "splitDay": false,
@@ -98,13 +105,6 @@
         {
           "foodId": "happilo_walnut",
           "weight": 15,
-          "buy": false,
-          "splitDay": false,
-          "mealType": "meal1"
-        },
-        {
-          "foodId": "organic_india_sat_isabgol",
-          "weight": 10,
           "buy": false,
           "splitDay": false,
           "mealType": "meal1"
@@ -149,14 +149,14 @@
             "splitDay": false
           },
           {
-            "foodId": "chicken_boneless",
-            "weight": 200,
+            "foodId": "soyabean",
+            "weight": 30,
             "buy": false,
             "splitDay": false
           },
           {
-            "foodId": "soyabean",
-            "weight": 30,
+            "foodId": "chicken_boneless",
+            "weight": 200,
             "buy": false,
             "splitDay": false
           },
@@ -168,6 +168,12 @@
           },
           {
             "foodId": "olive_oil",
+            "weight": 10,
+            "buy": false,
+            "splitDay": false
+          },
+          {
+            "foodId": "organic_india_sat_isabgol",
             "weight": 10,
             "buy": false,
             "splitDay": false
@@ -193,12 +199,6 @@
           {
             "foodId": "happilo_walnut",
             "weight": 15,
-            "buy": false,
-            "splitDay": false
-          },
-          {
-            "foodId": "organic_india_sat_isabgol",
-            "weight": 10,
             "buy": false,
             "splitDay": false
           }
@@ -1755,6 +1755,6 @@
       "meal2": [],
       "meal3": []
     },
-    "tableFoods": []
+    "tableFoods": null
   }
 }
