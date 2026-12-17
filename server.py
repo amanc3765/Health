@@ -13,6 +13,7 @@ os.makedirs(DATA_DIR, exist_ok=True)
 PLANS_FILE = os.path.join(DATA_DIR, 'saved_plans.json')
 TIMELINE_FILE = os.path.join(DATA_DIR, 'daily_timeline.json')
 MAX_BODY_BYTES = 1024 * 1024
+VALID_TIMELINE_COLORS = {'default', 'yellow', 'green', 'blue', 'purple', 'red', 'teal'}
 
 class HealthHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = http.server.SimpleHTTPRequestHandler.extensions_map.copy()
@@ -85,10 +86,14 @@ class HealthHandler(http.server.SimpleHTTPRequestHandler):
                         minutes = item.get('minutes')
                         if not title or not isinstance(minutes, int) or isinstance(minutes, bool) or not (0 <= minutes <= 1439):
                             continue
+                        color = str(item.get('color', 'default')).lower().strip()
+                        if color not in VALID_TIMELINE_COLORS:
+                            color = 'default'
                         sanitized_items.append({
                             'id': str(item.get('id', ''))[:64],
                             'minutes': minutes,
                             'title': title,
+                            'color': color,
                             'checked': bool(item.get('checked', False)),
                             'createdAt': int(item.get('createdAt', 0)) if isinstance(item.get('createdAt', 0), (int, float)) else 0
                         })

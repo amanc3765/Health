@@ -366,6 +366,153 @@
     gap: 4px;
 }
 
+/* Color Swatch Picker (Toolbar, Quick Card Picker, & Inline Edit) */
+.timeline-color-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 0 9px;
+    height: 36px;
+}
+
+.timeline-edit-row .timeline-color-picker,
+.timeline-quick-color-bar {
+    height: 30px;
+    padding: 0 8px;
+    gap: 5px;
+}
+
+.timeline-quick-color-bar {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-pill);
+    margin-right: 4px;
+}
+
+.timeline-color-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.timeline-color-swatch:hover {
+    transform: scale(1.18);
+}
+
+.timeline-color-swatch.active {
+    border-color: #FFFFFF;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.swatch-default {
+    background: #64748B;
+}
+
+.swatch-yellow {
+    background: #F59E0B;
+}
+
+.swatch-green {
+    background: #10B981;
+}
+
+.swatch-blue {
+    background: #3B82F6;
+}
+
+.swatch-purple {
+    background: #A78BFA;
+}
+
+.swatch-red {
+    background: #EF4444;
+}
+
+.swatch-teal {
+    background: #14B8A6;
+}
+
+.btn-timeline-color {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-timeline-color:hover,
+.btn-timeline-color.active {
+    background: var(--bg-element);
+    border-color: var(--border-subtle);
+}
+
+.btn-timeline-color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Milestone Checkpoint Color Themes */
+.timeline-item.color-yellow { --cp-color: #F59E0B; --cp-bg: rgba(245, 158, 11, 0.12); --cp-border: rgba(245, 158, 11, 0.35); --cp-glow: rgba(245, 158, 11, 0.5); }
+.timeline-item.color-green  { --cp-color: #10B981; --cp-bg: rgba(16, 185, 129, 0.12); --cp-border: rgba(16, 185, 129, 0.35); --cp-glow: rgba(16, 185, 129, 0.5); }
+.timeline-item.color-blue   { --cp-color: #3B82F6; --cp-bg: rgba(59, 130, 246, 0.13); --cp-border: rgba(59, 130, 246, 0.38); --cp-glow: rgba(59, 130, 246, 0.5); }
+.timeline-item.color-purple { --cp-color: #A78BFA; --cp-bg: rgba(167, 139, 250, 0.13); --cp-border: rgba(167, 139, 250, 0.38); --cp-glow: rgba(167, 139, 250, 0.5); }
+.timeline-item.color-red    { --cp-color: #EF4444; --cp-bg: rgba(239, 68, 68, 0.12); --cp-border: rgba(239, 68, 68, 0.35); --cp-glow: rgba(239, 68, 68, 0.5); }
+.timeline-item.color-teal   { --cp-color: #14B8A6; --cp-bg: rgba(20, 184, 166, 0.12); --cp-border: rgba(20, 184, 166, 0.35); --cp-glow: rgba(20, 184, 166, 0.5); }
+
+.timeline-item[class*="color-"] .timeline-time-label {
+    color: var(--cp-color);
+}
+
+.timeline-item[class*="color-"] .timeline-checkpoint-dot {
+    border-color: var(--cp-color);
+    background: var(--cp-color);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 10px var(--cp-glow);
+}
+
+.timeline-item[class*="color-"] .timeline-card {
+    background: var(--cp-bg);
+    border-color: var(--cp-border);
+    border-left: 3.5px solid var(--cp-color);
+}
+
+.timeline-item[class*="color-"] .timeline-card:hover {
+    filter: brightness(1.08);
+}
+
+.timeline-item[class*="color-"].completed .timeline-time-label {
+    color: var(--text-tertiary);
+}
+
+.timeline-item[class*="color-"].completed .timeline-card {
+    background: rgba(15, 23, 42, 0.38);
+    border-color: rgba(148, 163, 184, 0.15);
+    border-left: 3.5px solid var(--cp-color);
+}
+
+.timeline-item[class*="color-"].completed .timeline-checkpoint-dot {
+    background: var(--success);
+    border-color: var(--success);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 8px rgba(16, 185, 129, 0.45);
+}
+
 /* Empty State */
 .timeline-empty-state {
     display: flex;

@@ -11,12 +11,29 @@ window.TableModule.Timeline = (function () {
     const STORAGE_KEY_TIMELINE = 'healthDailyTimelineState';
     const SVG_NS = 'http://www.w3.org/2000/svg';
     const MAX_TITLE_LENGTH = 200;
+    const COLOR_OPTIONS = [
+        { key: 'default', label: 'Default' },
+        { key: 'yellow', label: 'Yellow' },
+        { key: 'green', label: 'Green' },
+        { key: 'blue', label: 'Blue' },
+        { key: 'purple', label: 'Purple' },
+        { key: 'red', label: 'Red' },
+        { key: 'teal', label: 'Teal' }
+    ];
+    const VALID_COLOR_KEYS = new Set(COLOR_OPTIONS.map(c => c.key));
 
     const state = {
         items: [],
         editingId: null,
+        colorPickerOpenId: null,
+        selectedAddColor: 'default',
         initialized: false
     };
+
+    function sanitizeColor(color) {
+        const key = String(color || 'default').toLowerCase().trim();
+        return VALID_COLOR_KEYS.has(key) ? key : 'default';
+    }
 
     // Convert 12-hour AM/PM time to minutes from midnight (0..1439)
     function toMinutesFromMidnight(hour12, minute, period) {
@@ -70,6 +87,7 @@ window.TableModule.Timeline = (function () {
             id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
             minutes,
             title,
+            color: sanitizeColor(raw.color),
             checked: Boolean(raw.checked),
             createdAt: typeof raw.createdAt === 'number' && !isNaN(raw.createdAt) ? raw.createdAt : Date.now()
         };
@@ -149,7 +167,7 @@ window.TableModule.Timeline = (function () {
         })();
     }
 
-    function addItem(hour12, minute, period, title) {
+    function addItem(hour12, minute, period, title, color) {
         const cleanTitle = String(title || '').trim().slice(0, MAX_TITLE_LENGTH);
         const minutes = toMinutesFromMidnight(hour12, minute, period);
 
@@ -164,6 +182,7 @@ window.TableModule.Timeline = (function () {
             id: generateId(),
             minutes,
             title: cleanTitle,
+            color: sanitizeColor(color !== undefined ? color : state.selectedAddColor),
             checked: false,
             createdAt: Date.now()
         };
@@ -198,7 +217,7 @@ window.TableModule.Timeline = (function () {
         return changed;
     }
 
-    function updateItem(id, hour12, minute, period, title) {
+    function updateItem(id, hour12, minute, period, title, color) {
         const item = state.items.find(it => it.id === id);
         if (!item) return { ok: false, error: 'Item not found.' };
 
@@ -214,16 +233,30 @@ window.TableModule.Timeline = (function () {
 
         item.minutes = minutes;
         item.title = cleanTitle;
+        if (color !== undefined) {
+            item.color = sanitizeColor(color);
+        }
         state.editingId = null;
         saveState();
         render();
         return { ok: true, item };
     }
 
+    function setItemColor(id, color) {
+        const item = state.items.find(it => it.id === id);
+        if (!item) return false;
+        item.color = sanitizeColor(color);
+        state.colorPickerOpenId = null;
+        saveState();
+        render();
+        return true;
+    }
+
     function deleteItem(id) {
         const prevLen = state.items.length;
         state.items = state.items.filter(it => it.id !== id);
         if (state.editingId === id) state.editingId = null;
+        if (state.colorPickerOpenId === id) state.colorPickerOpenId = null;
         if (state.items.length !== prevLen) {
             saveState();
             render();
@@ -321,6 +354,47 @@ window.TableModule.Timeline = (function () {
         return { wrapper, hourSelect, minInput, periodSelect };
     }
 
+    function buildColorSwatchGroup(activeColor, onSelect, extraClass) {
+        let current = sanitizeColor(activeColor);
+        const wrap = document.createElement('div');
+        wrap.className = extraClass || 'timeline-color-picker';
+        wrap.setAttribute('role', 'radiogroup');
+        wrap.setAttribute('aria-label', 'Checkpoint color');
+
+        const buttons = [];
+
+        COLOR_OPTIONS.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `timeline-color-swatch swatch-${opt.key}`;
+            if (opt.key === current) btn.classList.add('active');
+            btn.title = `${opt.label} color`;
+            btn.setAttribute('aria-label', `${opt.label} color`);
+            btn.setAttribute('aria-checked', opt.key === current ? 'true' : 'false');
+            btn.setAttribute('role', 'radio');
+            btn.dataset.color = opt.key;
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                current = opt.key;
+                buttons.forEach(b => {
+                    const isSelected = b.dataset.color === current;
+                    b.classList.toggle('active', isSelected);
+                    b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+                });
+                if (typeof onSelect === 'function') onSelect(current);
+            });
+
+            buttons.push(btn);
+            wrap.appendChild(btn);
+        });
+
+        return {
+            element: wrap,
+            getValue: () => current
+        };
+    }
+
     function render() {
         const container = document.getElementById('timeline-list-container');
         const badge = document.getElementById('timeline-progress-badge');
@@ -376,6 +450,10 @@ window.TableModule.Timeline = (function () {
         items.forEach((item, index) => {
             const li = document.createElement('li');
             li.className = 'timeline-item';
+            const itemColor = sanitizeColor(item.color);
+            if (itemColor !== 'default') {
+                li.classList.add(`color-${itemColor}`);
+            }
             if (item.checked) {
                 li.classList.add('completed');
             } else if (index === firstUncheckedIndex) {
@@ -404,6 +482,7 @@ window.TableModule.Timeline = (function () {
                 editRow.className = 'timeline-edit-row';
 
                 const picker = buildTimePickerControls(item.minutes, 'timeline-edit');
+                const colorPicker = buildColorSwatchGroup(itemColor, null, 'timeline-color-picker');
 
                 const titleInput = document.createElement('input');
                 titleInput.type = 'text';
@@ -419,7 +498,8 @@ window.TableModule.Timeline = (function () {
                         picker.hourSelect.value,
                         picker.minInput.value,
                         picker.periodSelect.value,
-                        titleInput.value
+                        titleInput.value,
+                        colorPicker.getValue()
                     );
                     showError(res.ok ? '' : res.error);
                 };
@@ -468,6 +548,7 @@ window.TableModule.Timeline = (function () {
                 actionsWrap.appendChild(btnCancel);
 
                 editRow.appendChild(picker.wrapper);
+                editRow.appendChild(colorPicker.element);
                 editRow.appendChild(titleInput);
                 editRow.appendChild(actionsWrap);
                 card.appendChild(editRow);
@@ -494,6 +575,30 @@ window.TableModule.Timeline = (function () {
                 const actions = document.createElement('div');
                 actions.className = 'timeline-card-actions';
 
+                if (state.colorPickerOpenId === item.id) {
+                    const quickBar = buildColorSwatchGroup(
+                        itemColor,
+                        (chosenColor) => setItemColor(item.id, chosenColor),
+                        'timeline-quick-color-bar'
+                    );
+                    actions.appendChild(quickBar.element);
+                }
+
+                const btnColor = document.createElement('button');
+                btnColor.type = 'button';
+                btnColor.className = 'btn-timeline-color';
+                if (state.colorPickerOpenId === item.id) btnColor.classList.add('active');
+                btnColor.title = 'Change checkpoint color';
+                btnColor.setAttribute('aria-label', 'Change checkpoint color');
+                const colorDot = document.createElement('span');
+                colorDot.className = `btn-timeline-color-dot swatch-${itemColor}`;
+                btnColor.appendChild(colorDot);
+                btnColor.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    state.colorPickerOpenId = state.colorPickerOpenId === item.id ? null : item.id;
+                    render();
+                });
+
                 const btnEdit = document.createElement('button');
                 btnEdit.type = 'button';
                 btnEdit.className = 'btn-edit-weight';
@@ -505,6 +610,7 @@ window.TableModule.Timeline = (function () {
                 ]));
                 btnEdit.addEventListener('click', () => {
                     state.editingId = item.id;
+                    state.colorPickerOpenId = null;
                     showError('');
                     render();
                     const editInput = document.getElementById('timeline-edit-title');
@@ -527,6 +633,7 @@ window.TableModule.Timeline = (function () {
                     deleteItem(item.id);
                 });
 
+                actions.appendChild(btnColor);
                 actions.appendChild(btnEdit);
                 actions.appendChild(btnDelete);
 
@@ -550,6 +657,25 @@ window.TableModule.Timeline = (function () {
         const periodEl = document.getElementById('timeline-period-select');
         const taskInput = document.getElementById('timeline-task-input');
         const btnUncheckAll = document.getElementById('btn-timeline-uncheck-all');
+        const addColorMount = document.getElementById('timeline-add-color-picker');
+
+        if (addColorMount) {
+            const addColorPicker = buildColorSwatchGroup(
+                state.selectedAddColor,
+                (chosenColor) => {
+                    state.selectedAddColor = chosenColor;
+                },
+                'timeline-color-picker'
+            );
+            addColorMount.replaceChildren(addColorPicker.element);
+        }
+
+        document.addEventListener('click', () => {
+            if (state.colorPickerOpenId !== null) {
+                state.colorPickerOpenId = null;
+                render();
+            }
+        });
 
         if (minuteEl) {
             minuteEl.addEventListener('blur', () => {
@@ -563,7 +689,7 @@ window.TableModule.Timeline = (function () {
                 e.preventDefault();
                 if (!hourEl || !minuteEl || !periodEl || !taskInput) return;
 
-                const result = addItem(hourEl.value, minuteEl.value, periodEl.value, taskInput.value);
+                const result = addItem(hourEl.value, minuteEl.value, periodEl.value, taskInput.value, state.selectedAddColor);
                 if (result.ok) {
                     showError('');
                     taskInput.value = '';
@@ -613,8 +739,10 @@ window.TableModule.Timeline = (function () {
         toggleItem,
         uncheckAll,
         updateItem,
+        setItemColor,
         deleteItem,
         getItems: () => sortItems(state.items),
+        getColorOptions: () => COLOR_OPTIONS.map(c => ({ ...c })),
         toMinutesFromMidnight,
         fromMinutesFromMidnight,
         formatTimeAMPM
